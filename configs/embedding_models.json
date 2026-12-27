@@ -1,0 +1,88 @@
+{
+    "minilm": {
+        "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+        "dimensions": 384,
+        "description": "Fast and lightweight — good for development and baseline comparison"
+    },
+    "mpnet": {
+        "model_name": "sentence-transformers/all-mpnet-base-v2",
+        "dimensions": 768,
+        "description": "Stronger general-purpose model — good balance of quality and speed"
+    },
+    "e5": {
+        "model_name": "intfloat/e5-large-v2",
+        "dimensions": 1024,
+        "description": "High quality retrieval model — best for production and final evaluation"
+    },
+    "bge": {
+        "model_name": "BAAI/bge-large-en-v1.5",
+        "dimensions": 1024,
+        "description": "Strong retrieval-focused model — competitive with e5 on technical domains"
+    },
+    "otel-109m": {
+        "model_name": "farbodtavakkoli/OTel-Embedding-109M",
+        "dimensions": 768,
+        "description": "Telecom-domain fine-tuned — 109M params, based on all-mpnet-base-v2"
+    },
+    "otel-0.6b": {
+        "model_name": "farbodtavakkoli/OTel-Embedding-600M",
+        "dimensions": 1024,
+        "description": "OTel-Embedding-0.6B (hub repo OTel-Embedding-600M), 0.6B params. The TelcoRetrieve Challenge embedder"
+    },
+    "or-3-small": {
+        "model_name": "openai/text-embedding-3-small",
+        "dimensions": 1536,
+        "description": "OpenRouter: OpenAI Text Embedding 3 Small"
+    },
+    "or-bge-m3": {
+        "model_name": "baai/bge-m3",
+        "dimensions": 1024,
+        "description": "OpenRouter: BAAI BGE-M3"
+    },
+    "e5-prefixed": {
+        "model_name": "intfloat/e5-large-v2",
+        "dimensions": 1024,
+        "description": "Opt-in variant of e5 that applies e5's documented 'query: ' / 'passage: ' prefixes. Separate key, so it never mixes with indexes built with plain 'e5'",
+        "query_prefix": "query: ",
+        "document_prefix": "passage: "
+    },
+    "bge-prefixed": {
+        "model_name": "BAAI/bge-large-en-v1.5",
+        "dimensions": 1024,
+        "description": "Opt-in variant of bge that applies BGE's documented query instruction. Separate key, so it never mixes with indexes built with plain 'bge'",
+        "query_prefix": "Represent this sentence for searching relevant passages: "
+    },
+    "bge-m3": {
+        "model_name": "BAAI/bge-m3",
+        "dimensions": 1024,
+        "description": "BAAI BGE-M3 (local sentence-transformers) — no query/document prefix required (verified 2026-09-21: HF model card confirms M3 dropped the instruction requirement earlier BGE versions had)"
+    },
+    "qwen3-embedding-0.6b": {
+        "model_name": "Qwen/Qwen3-Embedding-0.6B",
+        "dimensions": 1024,
+        "description": "Qwen3 embedding series, 0.6B params — instruction-aware, strong general-purpose retrieval (verified 2026-09-21 via HF model card)",
+        "query_prefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: "
+    },
+    "qwen3-embedding-8b": {
+        "model_name": "qwen/qwen3-embedding-8b",
+        "backend": "openrouter",
+        "dimensions": 4096,
+        "description": "Qwen3 embedding series, 8B params — largest Qwen3 embedding variant. Served via OpenRouter (--embed-backend openrouter), not local sentence-transformers, unlike qwen3-embedding-0.6b (verified live 2026-09-29: OpenRouter routes to DeepInfra, returns 4096-dim vectors, no Matryoshka truncation applied)",
+        "query_prefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: "
+    },
+    "embeddinggemma-300m": {
+        "model_name": "google/embeddinggemma-300m",
+        "dimensions": 768,
+        "description": "Google EmbeddingGemma, 300M params — Matryoshka-truncatable to 512/256/128 dims, prompt-name-based query/document distinction (verified 2026-09-21 via HF model card + Google AI docs)",
+        "query_prompt_name": "Retrieval-query",
+        "document_prompt_name": "Retrieval-document"
+    },
+    "embeddinggemma-300m-fp32": {
+        "model_name": "google/embeddinggemma-300m",
+        "dimensions": 768,
+        "description": "The same model as embeddinggemma-300m, loaded in float32 without autocast: float16 can overflow to NaN vectors on some GPUs. A separate key, so its chunk ids and collection differ from embeddinggemma-300m",
+        "dtype": "float32",
+        "query_prompt_name": "Retrieval-query",
+        "document_prompt_name": "Retrieval-document"
+    }
+}
